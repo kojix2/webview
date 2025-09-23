@@ -1,5 +1,7 @@
 UNAME := $(shell uname)
 
+CXXFLAGS ?= -std=c++11
+
 ifeq ($(UNAME), Darwin)
 CXXFLAGS += -DWEBVIEW_COCOA=1 -DWEBVIEW_BUILD_SHARED=1 -DOBJC_OLD_DISPATCH_PROTOTYPES=1
 endif
@@ -12,16 +14,12 @@ else \
 fi`
 endif
 
-CXXFLAGS ?= -std=c++11
 cpp_file := ext/webview.cc
 obj_file := $(cpp_file:.cc=.o)
 
 .PHONY: all
 all: $(obj_file)
-
-ifeq ($(UNAME), Linux)
 	ar rcs ext/libwebview.a ext/webview.o
-endif
 
 %.o: %.cc
 	$(CXX) -c -o $@ $(CXXFLAGS) $<
@@ -29,3 +27,4 @@ endif
 .PHONY: clean
 clean:
 	rm -f $(obj_file)
+	rm -f ext/libwebview.a
